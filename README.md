@@ -111,6 +111,10 @@ Search uses TF-IDF vectorization with cosine similarity ranking.
 ![Compliance](docs/images/03_compliance.png)
 *Continuous evaluation of plant state against 15 regulatory checklist items.*
 
+### 7. Confined Space Scenario Alert
+![Confined Space Alert](docs/images/07_confined_space_alert.png)
+*Detecting high-risk overlaps: Confined space entry during a shift changeover, directly referencing OISD-144 requirements.*
+
 ---
 
 ## 🎬 Demo Script
