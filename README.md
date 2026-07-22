@@ -85,6 +85,34 @@ Search uses TF-IDF vectorization with cosine similarity ranking.
 
 ---
 
+## 📸 Features & Screenshots
+
+### 1. Live Digital Twin Dashboard
+![Dashboard](docs/images/01_dashboard.png)
+*Real-time SVG plant heatmap with compound risk scores, active permits, and multi-agent monitoring.*
+
+### 2. Explainable AI Reasoning Trail
+![Reasoning Trail](docs/images/04_reasoning_trail.png)
+*Visualizing exactly how multiple signals (gas sensors + hot work permits) combine to form a critical risk score.*
+
+### 3. Critical Alert & Escalation
+![Critical Alert](docs/images/05_critical_alert.png)
+*Full-screen takeover when compound risk crosses emergency thresholds, ensuring immediate attention.*
+
+### 4. Situation Room & Auto-Drafted Reports
+![Situation Room](docs/images/06_situation_room.png)
+*Incident timeline and preliminary report automatically generated for rapid response.*
+
+### 5. RAG AI Assistant
+![AI Assistant](docs/images/02_ai_assistant.png)
+*Context-aware chat grounded in OISD/DGMS safety regulations with source citations.*
+
+### 6. Real-Time Compliance Auditor
+![Compliance](docs/images/03_compliance.png)
+*Continuous evaluation of plant state against 15 regulatory checklist items.*
+
+---
+
 ## 🎬 Demo Script
 
 Follow this exact sequence for the most impressive live demo:
