@@ -96,8 +96,8 @@ Search uses TF-IDF vectorization with cosine similarity ranking.
 *Visualizing exactly how multiple signals (gas sensors + hot work permits) combine to form a critical risk score.*
 
 ### 3. Critical Alert & Escalation
-![Critical Alert](docs/images/05_critical_alert.png)
-*Full-screen takeover when compound risk crosses emergency thresholds, ensuring immediate attention.*
+![Critical Alert](docs/images/07_confined_space_alert.png)
+*Full-screen takeover when compound risk crosses emergency thresholds, ensuring immediate attention. (e.g., detecting high-risk overlaps like confined space entry during a shift changeover).*
 
 ### 4. Situation Room & Auto-Drafted Reports
 ![Situation Room](docs/images/06_situation_room.png)
@@ -110,10 +110,6 @@ Search uses TF-IDF vectorization with cosine similarity ranking.
 ### 6. Real-Time Compliance Auditor
 ![Compliance](docs/images/03_compliance.png)
 *Continuous evaluation of plant state against 15 regulatory checklist items.*
-
-### 7. Confined Space Scenario Alert
-![Confined Space Alert](docs/images/07_confined_space_alert.png)
-*Detecting high-risk overlaps: Confined space entry during a shift changeover, directly referencing OISD-144 requirements.*
 
 
 
