@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sentinel — AI-Powered Industrial Safety Intelligence Platform for Zero-Harm Operations. Real-time compound risk detection for heavy industrial plants.">
+  <title>Sentinel — AI Safety Intelligence</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+</head>
+<body>
+
+<!-- ══════ Boot Sequence Overlay ══════ -->
+<div id="boot-overlay">
+  <div class="boot-logo">SENTINEL</div>
+  <div class="boot-subtitle">Industrial Safety Intelligence Platform</div>
+  <div class="boot-lines" id="boot-lines"></div>
+  <div class="boot-progress">
+    <div class="boot-progress-bar" id="boot-progress-bar"></div>
+  </div>
+</div>
+
+<!-- ══════ Critical Alert Overlay ══════ -->
+<div id="critical-alert-overlay">
+  <div class="critical-alert-content">
+    <div class="alert-warning-icon">⚠️</div>
+    <div class="alert-title" id="critical-alert-title">CRITICAL ALERT</div>
+    <div class="alert-zone" id="critical-alert-zone"></div>
+    <div class="alert-message" id="critical-alert-message"></div>
+    <button class="alert-dismiss" id="critical-alert-dismiss">ACKNOWLEDGE & ENTER SITUATION ROOM</button>
+  </div>
+</div>
+
+<!-- ══════ Reasoning Trail Overlay ══════ -->
+<div class="reasoning-trail-overlay" id="reasoning-trail-overlay">
+  <div class="trail-container" id="trail-container"></div>
+</div>
+
+<!-- ══════ Toast Container ══════ -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- ══════ Main App ══════ -->
+<div id="app">
+
+  <!-- ── Header ── -->
+  <header class="header">
+    <div class="header-brand">
+      <div class="logo-icon">🛡️</div>
+      <span class="logo-text">Sentinel</span>
+    </div>
+
+    <div class="plant-status" id="plant-status" data-level="SAFE">
+      <span class="status-dot"></span>
+      <span id="plant-status-text">INITIALIZING</span>
+    </div>
+
+    <div class="header-risk">
+      <span class="risk-label">Risk</span>
+      <span class="risk-value" id="header-risk-value">--</span>
+    </div>
+
+    <div class="changeover-banner" id="changeover-banner">
+      ⚠ SHIFT CHANGEOVER IN PROGRESS — Reduced Supervision
+    </div>
+
+    <div class="header-nav">
+      <button class="nav-tab active" data-view="dashboard" id="nav-dashboard">Dashboard</button>
+      <button class="nav-tab" data-view="compliance" id="nav-compliance">Compliance</button>
+      <button class="nav-tab" data-view="situation" id="nav-situation">Situation Room</button>
+    </div>
+
+    <div class="header-clock" id="header-clock">--:--:--</div>
+
+    <div class="header-alerts-count" id="header-alerts-count">
+      <span>🔔</span>
+      <span id="alerts-count-num">0</span>
+    </div>
+  </header>
+
+  <!-- ── Left Panel: AI Agents ── -->
+  <aside class="left-panel" id="left-panel">
+    <div class="panel-title">AI Agents</div>
+    <div id="agents-container"></div>
+  </aside>
+
+  <!-- ── Main Panel ── -->
+  <main class="main-panel" id="main-panel">
+    <!-- Dashboard View -->
+    <div class="map-container scanline-effect" id="dashboard-view">
+      <svg class="plant-svg" id="plant-svg" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Zone glow filter -->
+          <filter id="zone-glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+          <!-- Pipe pattern -->
+          <pattern id="pipe-pattern" patternUnits="userSpaceOnUse" width="12" height="12">
+            <circle cx="6" cy="6" r="1" fill="rgba(56,189,248,0.1)"/>
+          </pattern>
+          <!-- Grid pattern -->
+          <pattern id="grid-pattern" patternUnits="userSpaceOnUse" width="40" height="40">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(56,189,248,0.03)" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background grid -->
+        <rect width="900" height="600" fill="url(#grid-pattern)"/>
+
+        <!-- Walkways -->
+        <line class="walkway-line" x1="180" y1="300" x2="720" y2="300"/>
+        <line class="walkway-line" x1="450" y1="80" x2="450" y2="520"/>
+
+        <!-- Pipe connections -->
+        <path class="pipe-line" d="M 240 180 L 400 180"/>
+        <path class="pipe-line" d="M 500 180 L 660 180"/>
+        <path class="pipe-line" d="M 240 420 L 400 420"/>
+        <path class="pipe-line" d="M 500 420 L 660 420"/>
+        <path class="pipe-line" d="M 240 230 L 240 370"/>
+        <path class="pipe-line" d="M 660 230 L 660 370"/>
+
+        <!-- Zone 1: Coke Oven Battery (top-left) -->
+        <g class="zone-group" data-zone="zone-1">
+          <rect class="zone-shape" id="zone-shape-1" x="60" y="70" width="260" height="160" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="190" y="138">Coke Oven Battery</text>
+          <text class="zone-sublabel" x="190" y="156">Zone 1 · COB</text>
+          <text class="zone-risk-label" id="zone-risk-1" x="190" y="200">--</text>
+        </g>
+
+        <!-- Zone 2: Blast Furnace Area (top-right) -->
+        <g class="zone-group" data-zone="zone-2">
+          <rect class="zone-shape" id="zone-shape-2" x="380" y="70" width="260" height="160" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="510" y="138">Blast Furnace Area</text>
+          <text class="zone-sublabel" x="510" y="156">Zone 2 · BFA</text>
+          <text class="zone-risk-label" id="zone-risk-2" x="510" y="200">--</text>
+        </g>
+
+        <!-- Zone 5: Boiler House (far right) -->
+        <g class="zone-group" data-zone="zone-5">
+          <rect class="zone-shape" id="zone-shape-5" x="700" y="190" width="170" height="220" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="785" y="290">Boiler</text>
+          <text class="zone-label" x="785" y="306">House</text>
+          <text class="zone-sublabel" x="785" y="324">Zone 5 · BLR</text>
+          <text class="zone-risk-label" id="zone-risk-5" x="785" y="365">--</text>
+        </g>
+
+        <!-- Zone 3: Gas Recovery Unit (middle-left) -->
+        <g class="zone-group" data-zone="zone-3">
+          <rect class="zone-shape" id="zone-shape-3" x="60" y="280" width="200" height="160" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="160" y="348">Gas Recovery</text>
+          <text class="zone-sublabel" x="160" y="366">Zone 3 · GRU</text>
+          <text class="zone-risk-label" id="zone-risk-3" x="160" y="408">--</text>
+        </g>
+
+        <!-- Zone 4: Chemical Storage (bottom-left) -->
+        <g class="zone-group" data-zone="zone-4">
+          <rect class="zone-shape" id="zone-shape-4" x="60" y="490" width="260" height="90" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="190" y="535">Chemical Storage Yard</text>
+          <text class="zone-sublabel" x="190" y="553">Zone 4 · CSY</text>
+          <text class="zone-risk-label" id="zone-risk-4" x="310" y="535">--</text>
+        </g>
+
+        <!-- Zone 6: Loading Bay (bottom-right) -->
+        <g class="zone-group" data-zone="zone-6">
+          <rect class="zone-shape" id="zone-shape-6" x="380" y="460" width="260" height="120" rx="12" fill="rgba(16,185,129,0.08)"/>
+          <text class="zone-label" x="510" y="515">Loading Bay & Logistics</text>
+          <text class="zone-sublabel" x="510" y="533">Zone 6 · LBL</text>
+          <text class="zone-risk-label" id="zone-risk-6" x="510" y="555">--</text>
+        </g>
+
+        <!-- Dynamic elements container (permits, workers, etc.) -->
+        <g id="svg-dynamic-layer"></g>
+
+        <!-- Plant boundary -->
+        <rect x="30" y="40" width="860" height="540" rx="20" fill="none" stroke="rgba(56,189,248,0.06)" stroke-width="1" stroke-dasharray="4 4"/>
+
+        <!-- Plant title -->
+        <text x="450" y="28" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="rgba(56,189,248,0.3)" font-weight="600" letter-spacing="4">INTEGRATED STEEL PLANT — LIVE DIGITAL TWIN</text>
+      </svg>
+
+      <!-- Map legend -->
+      <div class="map-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--safe)"></div>
+          Safe
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--guarded)"></div>
+          Guarded
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--elevated)"></div>
+          Elevated
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--high)"></div>
+          High
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--critical)"></div>
+          Critical
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--elevated); border-radius: 50%"></div>
+          Permit
+        </div>
+      </div>
+    </div>
+
+    <!-- Compliance View -->
+    <div class="compliance-view" id="compliance-view"></div>
+
+    <!-- Situation Room View -->
+    <div class="situation-room" id="situation-room-view"></div>
+  </main>
+
+  <!-- ── Right Panel ── -->
+  <aside class="right-panel" id="right-panel">
+    <div class="right-panel-tabs">
+      <button class="right-tab active" data-tab="zone-detail">Zone Detail</button>
+      <button class="right-tab" data-tab="chat">AI Assistant</button>
+    </div>
+    <div class="right-panel-content">
+      <!-- Zone Detail Tab -->
+      <div class="tab-content active" id="zone-detail-tab">
+        <div class="no-data" id="zone-detail-placeholder">
+          <div class="icon">📍</div>
+          <div>Click a zone on the map to view details</div>
+        </div>
+        <div id="zone-detail-content" style="display:none;"></div>
+      </div>
+
+      <!-- Chat Tab -->
+      <div class="tab-content" id="chat-tab">
+        <div class="chat-container">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-message assistant">
+              <div class="chat-avatar">🛡️</div>
+              <div class="chat-bubble">
+                Welcome to <strong>Sentinel Pattern Intelligence</strong>. I can help you understand risk conditions, find relevant safety regulations, and check if current patterns match historical incidents. Try asking me about a specific zone or safety topic.
+              </div>
+            </div>
+          </div>
+          <div class="chat-suggestions" id="chat-suggestions"></div>
+          <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chat-input" placeholder="Ask about safety, risk, or regulations...">
+            <button class="chat-send" id="chat-send">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Bottom Bar ── -->
+  <div class="bottom-bar">
+    <div class="command-bar">
+      <span class="cmd-icon">⌘</span>
+      <input type="text" class="command-input" id="command-input" placeholder="Type a command... (e.g., 'show all zones with active hot work')">
+    </div>
+
+    <div class="scenario-controls" id="scenario-controls">
+      <button class="scenario-btn" data-scenario="coke-oven-gas-spike" title="Inject coke oven gas spike scenario">💥 Coke Oven Spike</button>
+      <button class="scenario-btn" data-scenario="confined-space-shift-change" title="Inject confined space + shift change scenario">🚨 Confined Space</button>
+      <button class="scenario-btn" data-scenario="pressure-cascade" title="Inject pressure cascade scenario">⚠️ Pressure Cascade</button>
+      <button class="scenario-btn reset-btn" id="reset-btn" title="Reset to normal operations" style="display:none">✓ Reset</button>
+    </div>
+
+    <div class="impact-counter" id="impact-counter">
+      <div class="impact-stat">
+        <div class="stat-value" id="lead-time-value">--</div>
+        <div class="stat-label">Min Lead Time</div>
+      </div>
+      <div class="impact-stat">
+        <div class="stat-value" id="rules-triggered-value">0</div>
+        <div class="stat-label">Rules Active</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Scripts -->
+<script src="js/charts.js"></script>
+<script src="js/plantMap.js"></script>
+<script src="js/agents.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/alerts.js"></script>
+<script src="js/compliance.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

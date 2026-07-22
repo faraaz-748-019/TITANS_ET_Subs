@@ -1,0 +1,11 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log
+yarn-error.log
+package-lock.json
+
+# If you don't want the generated video to be uploaded, uncomment the line below. 
+# sentinel_demo.mp4
+# convert_video.js
+# record-demo.js

@@ -1,0 +1,18 @@
+{
+  "name": "sentinel",
+  "description": "AI-Powered Industrial Safety Intelligence Platform for Zero-Harm Operations",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "express": "*",
+    "fluent-ffmpeg": "^2.1.3",
+    "puppeteer": "^19.0.0",
+    "puppeteer-screen-recorder": "^3.0.6",
+    "uuid": "*",
+    "ws": "*"
+  }
+}
