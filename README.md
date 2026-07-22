@@ -115,57 +115,7 @@ Search uses TF-IDF vectorization with cosine similarity ranking.
 ![Confined Space Alert](docs/images/07_confined_space_alert.png)
 *Detecting high-risk overlaps: Confined space entry during a shift changeover, directly referencing OISD-144 requirements.*
 
----
 
-## 🎬 Demo Script
-
-Follow this exact sequence for the most impressive live demo:
-
-### 1. Boot Sequence (0:00–0:20)
-- Open `http://localhost:3000`
-- Watch the cinematic boot sequence: sensor grid connecting, agents coming online, knowledge base indexing
-- The dashboard appears with all 6 zones in safe/guarded state
-
-### 2. Normal Operations (0:20–0:45)
-- Point out the **SVG plant map** with live pulsing zones
-- Click **Zone 1 (Coke Oven Battery)** → show live sensor readings, sparkline charts, and permit details in the right panel
-- Point out the **AI Agents panel** on the left — all 5 agents monitoring
-- Note the **real-time risk score** in the header updating every 2 seconds
-
-### 3. Inject Scenario — Coke Oven Gas Spike (0:45–1:30)
-- Click the **💥 Coke Oven Spike** button in the bottom bar
-- Watch in real-time as:
-  - Zone 1 turns from green → amber → red on the heatmap
-  - Risk score climbs from ~20 → 40 → 65 → 85+
-  - Toast alerts slide in from the right
-  - Agent cards light up: Risk Engine → Permit Analyzer → Response Orchestrator
-  - **Reasoning trail animation** fires: Gas Sensor → + Hot Work Permit → + Trend → Risk Score 92
-  - **Full-screen critical alert** takes over the screen
-- Click **"ACKNOWLEDGE & ENTER SITUATION ROOM"**
-- Show the auto-generated **incident timeline** and **preliminary incident report**
-
-### 4. RAG Chat Follow-Up (1:30–2:00)
-- Go back to Dashboard, click the **AI Assistant** tab
-- Ask: **"Why is Zone 1 risky right now?"**
-- Show the grounded response with **source citations** (OISD-116, OISD-154, incident reports)
-- Ask: **"Has this pattern happened before?"**
-- Show matching historical incidents with specific details
-
-### 5. Compliance Dashboard (2:00–2:15)
-- Click **Compliance** tab
-- Show the regulatory checklist with pass/fail/warning status
-- Click **"Export Audit Summary"** to download the report
-- Point out the items that turned WARNING/FAIL due to the active scenario
-
-### 6. Command Bar (2:15–2:25)
-- Type in the command bar: **"show all zones with active hot work"**
-- Watch zones highlight on the map
-
-### 7. Reset & Closing (2:25–2:30)
-- Click **✓ Reset** to restore normal operations
-- Show everything returning to green — system resilience
-
----
 
 ## 📁 Project Structure
 
